@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213757-813C-AbstractGroupRealizationByEvolutionAlgebras",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every field $k$ and every linear algebraic group $G$ over $k$, is there a finite-dimensional evolution $k$-algebra $A$ for which $\\operatorname{Aut}_k(A)$ and $G(k)$ are isomorphic as abstract groups?",
+          "title": "Realizing rational point groups by evolution algebras",
+          "value": "The question asks whether every linear algebraic group's rational point group can occur as the full abstract automorphism group of a finite-dimensional evolution algebra over the same field."
+        },
+        "zh": {
+          "statement": "对任意域 $k$ 和任意定义在 $k$ 上的线性代数群 $G$，是否存在有限维演化 $k$-代数 $A$，使得 $\\operatorname{Aut}_k(A)$ 与 $G(k)$ 作为抽象群同构？",
+          "title": "用演化代数实现线性代数群的有理点群",
+          "value": "本问考察任意域上线性代数群的有理点群，是否总能实现为同一域上某个有限维演化代数的完整抽象自同构群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "C. Costoya",
+          "Antonio Viruel"
+        ],
+        "locator": "Section two point two point five, Automorphisms, derivations and operators, page twenty-four, Question thirty-one, first interrogative",
+        "path": "README.md",
+        "prior_credit": "The survey credits C. Costoya and A. Viruel with proposing the question. It credits Costoya, Ligouras, Tocino and Viruel, and Sriwongsa and Zou, for finite group realizations. It realizes general linear groups by zero multiplication and orthogonal groups of nondegenerate diagonal forms in Proposition fourteen and Remark fifteen. It cites Gordeev and Popov for the corresponding realization result without the evolution condition.",
+        "revision": "e0fa24be111999261905b266c9cb22763046c836",
+        "sha256": "088ef93b36538ccc1e3936b2f719005d51f1ec046a9daa5bc8e502eb9bf61a6a"
+      },
+      "state": "preparing",
+      "target_digest": "55a517fad0f140e5cdcfd0aafe2db719795e15b233ea8f14fce2fd201003c777"
+    }
+  }
 }
