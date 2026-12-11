@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite fields, imperfect fields and characteristic two all remain in the domain. The source makes the same unrestricted choice of field.",
+      "clause": "ground-field",
+      "conclusion": "For each choice of field the target asks for the specified realization for every admissible point group over that same field.",
+      "definitions": "The Field instance supplies the scalar field and the polynomial coefficient field. Rational points and the realizing multiplication both use these scalars.",
+      "dependencies": "The field binder and the matrix and module scalar structures are supplied by Mathlib. Their use requires no assumption about extension of the field.",
+      "hypotheses": "Section one point one starts with an arbitrary field. The Lean binder imposes the field axioms alone, admitting all characteristics and all fields.",
+      "nonvacuity": "Every field has an admissible example, the full general linear group of degree one, whose point condition is witnessed by the empty set of equations.",
+      "quantifiers": "The outer field binder runs before selection of matrix degree, subgroup, or algebra. All later scalar structures use that field.",
+      "scope_and_credit": "Question thirty-one is printed in the survey by Kaygorodov, Martín González and Viruel. Its source note names C. Costoya and A. Viruel as proposers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the trivial group one can use a positive matrix degree as well as degree zero. Over finite or imperfect fields the closure is taken using the vanishing ideal of the given rational point set.",
+      "clause": "algebraic-point-group",
+      "conclusion": "A closed matrix embedding gives the point group of each source group with its induced multiplication. Conversely the vanishing ideal of an admissible subgroup gives a closed subgroup with precisely these rational points.",
+      "definitions": "The coordinate tuple stores all matrix entries and the reciprocal determinant. Polynomial functions of these coordinates give the regular functions of the general linear group.",
+      "dependencies": "After any scalar extension, linear independence of scalar coefficients preserves the injectivity of evaluation on the rational points. Evaluations on pairs separate the tensor product, so multiplication restricts to the closure. Evaluation at individual subgroup points gives stability under inverse. Geometric reducedness makes the resulting finite-type group smooth over the field.",
+      "hypotheses": "The antecedent requires equality with the common zero set inside the invertible matrices and closure under the group operations through the Subgroup type.",
+      "nonvacuity": "The full general linear group satisfies the empty equation system. The coordinate ring of any admissible subgroup embeds by evaluation in functions on its own rational points.",
+      "quantifiers": "For each field and finite degree the target quantifies over matrix subgroups. For each invertible matrix the same collection of equations characterizes membership.",
+      "scope_and_credit": "The first interrogative of Question thirty-one uses the rational points of a linear algebraic group. The polynomial presentation is the Lean model for those points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is allowed by the Lean encoding. Its automorphism group is trivial, which is also realized in dimension one by a basis element whose square equals itself.",
+      "clause": "evolution-algebra",
+      "conclusion": "The witnesses form a finite-dimensional evolution algebra over the given field. The multiplication and the natural basis need not be specified in advance.",
+      "definitions": "A finite-dimensional vector space can be transported to a finite coordinate space. A linear map into linear maps records a bilinear product, and a module basis supplies the natural basis.",
+      "dependencies": "The coordinate and basis formulation uses finite-dimensional vector-space theory and is valid in every characteristic. Diagonal products are determined by the chosen bilinear map.",
+      "hypotheses": "The product is commutative and vanishes on distinct members of the chosen basis. Associativity, a unit, and nondegeneracy are unnecessary for the source definition.",
+      "nonvacuity": "A zero product on any finite coordinate space satisfies the conditions and admits the standard basis. It illustrates the definition and realizes the full general linear group in that degree.",
+      "quantifiers": "After fixing the field and admissible group, the target chooses a dimension and a multiplication. It then requires existence of a natural basis and checks every pair of basis indices.",
+      "scope_and_credit": "Section one point one defines the natural basis and commutativity. The finite-dimensional requirement comes expressly from the first interrogative of Question thirty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence also checks trivial groups and algebras with additional automorphisms. An embedding with smaller image would fail the preservation-to-image direction.",
+      "clause": "full-abstract-group-isomorphism",
+      "conclusion": "Corestricting the map to its image gives a bijective group homomorphism onto the full algebra automorphism group. Conversely such an isomorphism composed with inclusion yields the Lean conditions.",
+      "definitions": "The source point group is already a group on its subgroup elements. The multiplicative map lands in the group of linear equivalences under composition.",
+      "dependencies": "The correspondence uses only the group structure of maps over the given field. The two neighboring questions in the source also ask about algebraic groups and group schemes.",
+      "hypotheses": "The homomorphism is injective. Its image is precisely the set of linear equivalences preserving the chosen multiplication, by the two directions of the final equivalence.",
+      "nonvacuity": "For the zero multiplication every linear equivalence preserves the product. In that case the image condition demands the entire general linear group.",
+      "quantifiers": "The target chooses one homomorphism for the selected algebra. Its image is tested against every invertible linear map and against all pairs of vectors.",
+      "scope_and_credit": "The requested map answers the abstract-group interrogative on page twenty-four, credited there to C. Costoya and A. Viruel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This characterization includes degenerate algebras, with zero multiplication as a boundary case. It also includes every basis change that preserves the product.",
+      "clause": "multiplication-preserving-maps",
+      "conclusion": "All multiplication-preserving linear equivalences are included in the image. The implication from image membership ensures that every map supplied by the homomorphism preserves the product.",
+      "definitions": "A linear equivalence is invertible and linear over the base field. The displayed pointwise identity is exactly preservation of the bilinear product.",
+      "dependencies": "Identity, composition and inverse of linear equivalences preserve the product when restricted to these maps. This gives the ordinary automorphism group used by the source.",
+      "hypotheses": "The predicate uses the chosen multiplication and requires its preservation everywhere. The natural basis defines the class of products without imposing that automorphisms fix that basis.",
+      "nonvacuity": "The identity preserves every product and hence belongs to the automorphism group. For zero multiplication, every linear equivalence meets the predicate.",
+      "quantifiers": "The right side of the equivalence applies to every pair of algebra vectors for each invertible linear map in the ambient group.",
+      "scope_and_credit": "Section one point one identifies the ordinary automorphism group with the rational points of the automorphism group scheme. Only the ordinary group enters the first interrogative.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f2f4a7b4d788661fb7acd4baf2b2734d78dafad21eeede5dc9c003ac8b1dbf12",
+  "repository": "lean4human/L4H-20261211-213757-813C-AbstractGroupRealizationByEvolutionAlgebras",
+  "reviewer_operation": "site-review-QEH9kDavcTm30cbbPbm4R77sU5nh7d1_rWVdUKxwFAg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed survey at page twenty-four explicitly lists three interrogatives and credits C. Costoya and A. Viruel. This manuscript selects the first in full, preserving an arbitrary field, every linear algebraic group, a finite-dimensional evolution algebra over the same field, and an abstract isomorphism of the two full point groups. Section one point one supports the natural-basis and ordinary automorphism definitions. The Lean proposition encodes the affirmative assertion. The fixed complex functor refutation addresses the subsequent interrogatives, whose naturality is additional to the point-group data.",
+  "source_digest": "088ef93b36538ccc1e3936b2f719005d51f1ec046a9daa5bc8e502eb9bf61a6a",
+  "target_id": "proposition"
+}

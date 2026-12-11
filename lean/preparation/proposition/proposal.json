@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every field $k$",
+      "id": "ground-field",
+      "lean_fragment": "  ∀ (k : Type*) [Field k],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every linear algebraic group $G$ over $k$",
+      "id": "algebraic-point-group",
+      "lean_fragment": "    let coordinates (n : ℕ) (g : Matrix.GeneralLinearGroup (Fin n) k) :\n        (Fin n × Fin n) ⊕ Unit → k :=\n      let matrix : Matrix (Fin n) (Fin n) k := g\n      fun coordinate =>\n        match coordinate with\n        | Sum.inl ij => matrix ij.1 ij.2\n        | Sum.inr _ => (Matrix.det matrix)⁻¹\n    ∀ (n : ℕ) (G : Subgroup (Matrix.GeneralLinearGroup (Fin n) k)),\n      (∃ equations : Set (MvPolynomial ((Fin n × Fin n) ⊕ Unit) k),\n        ∀ g : Matrix.GeneralLinearGroup (Fin n) k,\n          g ∈ G ↔ ∀ p ∈ equations, MvPolynomial.eval (coordinates n g) p = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An evolution $k$-algebra has a commutative bilinear multiplication and a natural basis $(e_i)$ satisfying $e_i e_j=0$ whenever $i\\ne j$.",
+      "id": "evolution-algebra",
+      "lean_fragment": "      ∃ (d : ℕ) (μ : (Fin d → k) →ₗ[k] (Fin d → k) →ₗ[k] (Fin d → k)),\n        (∀ x y, μ x y = μ y x) ∧\n        (∃ b : Module.Basis (Fin d) k (Fin d → k),\n          ∀ i j, i ≠ j → μ (b i) (b j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which $\\operatorname{Aut}_k(A)$ and $G(k)$ are isomorphic as abstract groups?",
+      "id": "full-abstract-group-isomorphism",
+      "lean_fragment": "        ∃ f : G →* ((Fin d → k) ≃ₗ[k] (Fin d → k)),\n          Function.Injective f ∧\n          ∀ g : (Fin d → k) ≃ₗ[k] (Fin d → k),\n            (∃ h : G, f h = g) ↔ ∀ x y, g (μ x y) = μ (g x) (g y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group $\\operatorname{Aut}_k(A)$ consists of all invertible $k$-linear maps of $A$ that preserve its multiplication.",
+      "id": "multiplication-preserving-maps",
+      "lean_fragment": "          Function.Injective f ∧\n          ∀ g : (Fin d → k) ≃ₗ[k] (Fin d → k),\n            (∃ h : G, f h = g) ↔ ∀ x y, g (μ x y) = μ (g x) (g y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0fa24be111999261905b266c9cb22763046c836",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses polynomially closed matrix subgroups for the rational point groups and finite coordinate spaces with a natural basis for the algebras. An injective homomorphism whose image contains exactly the multiplication-preserving linear equivalences encodes the requested group isomorphism.",
+      "credit": "The survey by Ivan Kaygorodov, Cándido Martín González and Antonio Viruel credits C. Costoya and A. Viruel with the question. It credits Costoya, Ligouras, Tocino and Viruel, and Sriwongsa and Zou, for finite-group realizations. It gives the general linear and orthogonal examples and cites Gordeev and Popov for the realization problem with the evolution condition removed.",
+      "motivation": "The question asks which rational point groups can occur as the full abstract symmetry groups of finite-dimensional evolution algebras over their defining field. The natural basis condition restricts multiplication, and the known finite, general linear and orthogonal examples motivate the universal question.",
+      "statement": "For every field $k$ and every linear algebraic group $G$ over $k$, is there a finite-dimensional evolution $k$-algebra $A$ for which $\\operatorname{Aut}_k(A)$ and $G(k)$ are isomorphic as abstract groups?",
+      "title": "Realizing rational point groups by evolution algebras"
+    },
+    "zh": {
+      "contribution": "形式化用满足多项式方程的矩阵子群表示有理点群，用带自然基的有限维坐标空间表示演化代数。单射群同态的像恰好由全部保持乘法的可逆线性映射组成，由此表达所求的抽象群同构。",
+      "credit": "伊万·凯戈罗多夫、坎迪多·马丁·冈萨雷斯和安东尼奥·维鲁埃尔的综述注明原问由 C. Costoya 和 A. Viruel 提出。综述将有限群实现归功于 Costoya、Ligouras、Tocino 和 Viruel，以及 Sriwongsa 和 Zou，并列出一般线性群与正交群的实例。去掉演化代数条件后的实现问题引自 Gordeev 和 Popov。",
+      "motivation": "原问考察线性代数群的有理点群能否成为同一域上某个有限维演化代数的完整抽象自同构群。自然基限制了乘法，已有的有限群、一般线性群和正交群实例为一般问题提供了背景。",
+      "statement": "对任意域 $k$ 和任意定义在 $k$ 上的线性代数群 $G$，是否存在有限维演化 $k$-代数 $A$，使得 $\\operatorname{Aut}_k(A)$ 与 $G(k)$ 作为抽象群同构？",
+      "title": "用演化代数实现线性代数群的有理点群"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213757-813C-AbstractGroupRealizationByEvolutionAlgebras",
+  "review_scope": {
+    "boundary_cases": "Fields of positive characteristic, finite and imperfect fields, the trivial group, and degenerate evolution products are included. A dimension-zero witness can only realize the trivial group, which also has a one-dimensional idempotent example.",
+    "correspondence": {
+      "conclusion": "For each admissible group the target requires existence of the algebra and an abstract group isomorphism onto all its base-field algebra automorphisms.",
+      "correspondence": "Closed matrix embeddings yield the required subgroup presentations. For a subgroup defined by such equations, its vanishing ideal gives a closed algebraic subgroup with the same rational points and induced group law. Finite coordinate spaces represent all finite-dimensional vector spaces and corestriction to the full image represents the requested isomorphism.",
+      "definitions": "Section one point one gives the natural basis and the distinction between the ordinary automorphism group and the automorphism group scheme. The target uses a bilinear commutative product with zero cross products and the full group of multiplication-preserving linear equivalences.",
+      "hypotheses": "The field is arbitrary. A closed matrix embedding presents the source point group by polynomial equations in the matrix entries and inverse determinant. The target retains the same field for the algebra and admits every multiplication satisfying the natural basis condition.",
+      "reviewer": "site-review-QEH9kDavcTm30cbbPbm4R77sU5nh7d1_rWVdUKxwFAg",
+      "scope": "The frozen proposition is the affirmative realization assertion for the first interrogative. The next two interrogatives concern algebraic groups and group schemes and have their own realization requirements.",
+      "source_statement": "Page twenty-four, section two point two point five, Question thirty-one, first interrogative asks whether every linear algebraic group over an arbitrary field has its rational point group isomorphic as an abstract group to the full automorphism group of some finite-dimensional evolution algebra over that field."
+    },
+    "dependencies": "Mathlib is the only Lean import. Source definitions are on page three. The theorem on finite groups and the examples on pages thirteen, fourteen and twenty-four provide special cases.",
+    "domains": "All fields, all finite matrix degrees, all polynomially closed subgroups of invertible matrices over the fixed field, and all finite dimensions for the evolution-algebra witness.",
+    "nonvacuity": "Every full general linear group satisfies the polynomial condition with the empty system. Its rational point group is realized by zero multiplication on the vector space of matching dimension.",
+    "preparer": "site-publication-e0fa24be111999261905b266c9cb22763046c836",
+    "reviewer": "site-review-QEH9kDavcTm30cbbPbm4R77sU5nh7d1_rWVdUKxwFAg",
+    "source_sha256": "088ef93b36538ccc1e3936b2f719005d51f1ec046a9daa5bc8e502eb9bf61a6a",
+    "target_digest": "55a517fad0f140e5cdcfd0aafe2db719795e15b233ea8f14fce2fd201003c777"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "C. Costoya",
+      "Antonio Viruel"
+    ],
+    "locator": "Section two point two point five, Automorphisms, derivations and operators, page twenty-four, Question thirty-one, first interrogative",
+    "path": "README.md",
+    "prior_credit": "The survey credits C. Costoya and A. Viruel with proposing the question. It credits Costoya, Ligouras, Tocino and Viruel, and Sriwongsa and Zou, for finite group realizations. It realizes general linear groups by zero multiplication and orthogonal groups of nondegenerate diagonal forms in Proposition fourteen and Remark fifteen. It cites Gordeev and Popov for the corresponding realization result without the evolution condition.",
+    "revision": "e0fa24be111999261905b266c9cb22763046c836",
+    "sha256": "088ef93b36538ccc1e3936b2f719005d51f1ec046a9daa5bc8e502eb9bf61a6a"
+  },
+  "source_digest": "088ef93b36538ccc1e3936b2f719005d51f1ec046a9daa5bc8e502eb9bf61a6a",
+  "sources": {
+    "README.md": {
+      "sha256": "088ef93b36538ccc1e3936b2f719005d51f1ec046a9daa5bc8e502eb9bf61a6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type*) [Field k],\n    let coordinates (n : ℕ) (g : Matrix.GeneralLinearGroup (Fin n) k) :\n        (Fin n × Fin n) ⊕ Unit → k :=\n      let matrix : Matrix (Fin n) (Fin n) k := g\n      fun coordinate =>\n        match coordinate with\n        | Sum.inl ij => matrix ij.1 ij.2\n        | Sum.inr _ => (Matrix.det matrix)⁻¹\n    ∀ (n : ℕ) (G : Subgroup (Matrix.GeneralLinearGroup (Fin n) k)),\n      (∃ equations : Set (MvPolynomial ((Fin n × Fin n) ⊕ Unit) k),\n        ∀ g : Matrix.GeneralLinearGroup (Fin n) k,\n          g ∈ G ↔ ∀ p ∈ equations, MvPolynomial.eval (coordinates n g) p = 0) →\n      ∃ (d : ℕ) (μ : (Fin d → k) →ₗ[k] (Fin d → k) →ₗ[k] (Fin d → k)),\n        (∀ x y, μ x y = μ y x) ∧\n        (∃ b : Module.Basis (Fin d) k (Fin d → k),\n          ∀ i j, i ≠ j → μ (b i) (b j) = 0) ∧\n        ∃ f : G →* ((Fin d → k) ≃ₗ[k] (Fin d → k)),\n          Function.Injective f ∧\n          ∀ g : (Fin d → k) ≃ₗ[k] (Fin d → k),\n            (∃ h : G, f h = g) ↔ ∀ x y, g (μ x y) = μ (g x) (g y)\n",
+    "state": "preparing",
+    "target_digest": "55a517fad0f140e5cdcfd0aafe2db719795e15b233ea8f14fce2fd201003c777"
+  },
+  "target_id": "proposition"
+}
