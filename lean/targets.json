@@ -24,6 +24,30 @@
           "value": "本问考察任意域上线性代数群的有理点群，是否总能实现为同一域上某个有限维演化代数的完整抽象自同构群。"
         }
       },
+      "review": {
+        "boundary_cases": "Fields of positive characteristic, finite and imperfect fields, the trivial group, and degenerate evolution products are included. A dimension-zero witness can only realize the trivial group, which also has a one-dimensional idempotent example.",
+        "correspondence": {
+          "conclusion": "For each admissible group the target requires existence of the algebra and an abstract group isomorphism onto all its base-field algebra automorphisms.",
+          "correspondence": "Closed matrix embeddings yield the required subgroup presentations. For a subgroup defined by such equations, its vanishing ideal gives a closed algebraic subgroup with the same rational points and induced group law. Finite coordinate spaces represent all finite-dimensional vector spaces and corestriction to the full image represents the requested isomorphism.",
+          "definitions": "Section one point one gives the natural basis and the distinction between the ordinary automorphism group and the automorphism group scheme. The target uses a bilinear commutative product with zero cross products and the full group of multiplication-preserving linear equivalences.",
+          "hypotheses": "The field is arbitrary. A closed matrix embedding presents the source point group by polynomial equations in the matrix entries and inverse determinant. The target retains the same field for the algebra and admits every multiplication satisfying the natural basis condition.",
+          "reviewer": "site-review-QEH9kDavcTm30cbbPbm4R77sU5nh7d1_rWVdUKxwFAg",
+          "scope": "The frozen proposition is the affirmative realization assertion for the first interrogative. The next two interrogatives concern algebraic groups and group schemes and have their own realization requirements.",
+          "source_statement": "Page twenty-four, section two point two point five, Question thirty-one, first interrogative asks whether every linear algebraic group over an arbitrary field has its rational point group isomorphic as an abstract group to the full automorphism group of some finite-dimensional evolution algebra over that field."
+        },
+        "dependencies": "Mathlib is the only Lean import. Source definitions are on page three. The theorem on finite groups and the examples on pages thirteen, fourteen and twenty-four provide special cases.",
+        "domains": "All fields, all finite matrix degrees, all polynomially closed subgroups of invertible matrices over the fixed field, and all finite dimensions for the evolution-algebra witness.",
+        "evidence": {
+          "audit_sha256": "c7b8633b14bab30a7698ea6b78a31ec5f081e60704693eb61c6e121129eb14b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f2f4a7b4d788661fb7acd4baf2b2734d78dafad21eeede5dc9c003ac8b1dbf12"
+        },
+        "nonvacuity": "Every full general linear group satisfies the polynomial condition with the empty system. Its rational point group is realized by zero multiplication on the vector space of matching dimension.",
+        "preparer": "site-publication-e0fa24be111999261905b266c9cb22763046c836",
+        "reviewer": "site-review-QEH9kDavcTm30cbbPbm4R77sU5nh7d1_rWVdUKxwFAg",
+        "source_sha256": "088ef93b36538ccc1e3936b2f719005d51f1ec046a9daa5bc8e502eb9bf61a6a",
+        "target_digest": "55a517fad0f140e5cdcfd0aafe2db719795e15b233ea8f14fce2fd201003c777"
+      },
       "source": {
         "authors": [
           "C. Costoya",
@@ -35,7 +59,7 @@
         "revision": "e0fa24be111999261905b266c9cb22763046c836",
         "sha256": "088ef93b36538ccc1e3936b2f719005d51f1ec046a9daa5bc8e502eb9bf61a6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "55a517fad0f140e5cdcfd0aafe2db719795e15b233ea8f14fce2fd201003c777"
     }
   }
